@@ -16,7 +16,7 @@ import { Abonnees, Nieuwsbrieven, Verzendingen } from './cms/collecties/nieuwsbr
 import { Instellingen, Openingstijden } from './cms/onderdelen/instellingen'
 import { kaarten } from './cms/onderdelen/kaarten'
 import { Startpagina, VacaturesPagina, Verhaal, Vragen } from './cms/onderdelen/paginas'
-import { site } from './cms/voorbeeld'
+import { eigenAdressen, site } from './cms/voorbeeld'
 
 const hier = path.dirname(fileURLToPath(import.meta.url))
 const secret = process.env.PAYLOAD_SECRET ?? ''
@@ -26,7 +26,7 @@ if (process.env.DATABASE_URL && secret.length < 32) throw new Error('PAYLOAD_SEC
 export default buildConfig({
   secret: secret || 'geen-database-dus-geen-login',
   serverURL: site(),
-  csrf: [site()],
+  csrf: eigenAdressen(),
   admin: {
     user: Gebruikers.slug,
     importMap: { baseDir: hier, importMapFile: path.resolve(hier, 'app/(cms)/admin/importMap.js') },

@@ -15,10 +15,11 @@ Zonder `DATABASE_URL` draait de site op de ingebouwde begininhoud (`src/content`
 
 ## Online zetten (Vercel)
 
-1. **Add New > Project**, kies deze repository, zet **Root Directory** op `site`.
-2. **Settings > Git > Production Branch**: `lazy-louis-site`, zolang de site niet in `main` staat.
-3. Alleen bekijken? Dan is dit genoeg. Zoekmachines worden geweerd tot `SITE_LIVE=1`.
-4. Voor het beheer: koppel onder **Storage** een Neon-database en een Blob-opslag, en zet de overige variabelen uit `.env.example`. De eerstvolgende deploy maakt de tabellen en vult de begininhoud. Bestaande inhoud wordt nooit overschreven.
+[Zet Lazy Louis online](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FJezza5153%2Fmoose%2Ftree%2Flazy-louis-site%2Fsite&project-name=lazy-louis&repository-name=lazy-louis&env=PAYLOAD_SECRET%2CEERSTE_BEHEERDER_EMAIL%2CEERSTE_BEHEERDER_WACHTWOORD&envDescription=PAYLOAD_SECRET%3A%20verzin%20minstens%2032%20willekeurige%20tekens.%20De%20andere%20twee%20zijn%20jouw%20eigen%20login%20voor%20het%20beheer.&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%5D)
+
+Die link maakt een eigen repository van deze map en een Vercel-project, met een Neon-database en fotoopslag (Blob, public) erbij. Vul drie dingen in: een `PAYLOAD_SECRET` van minstens 32 willekeurige tekens, en het mailadres en wachtwoord voor de eerste beheerder. De eerste deploy maakt de tabellen en vult de begininhoud. Bestaande inhoud wordt daarna nooit overschreven.
+
+Zoekmachines worden geweerd tot `SITE_LIVE=1`. De nieuwsbrief werkt zodra de `RESEND_`- en `NIEUWSBRIEF_`-variabelen uit `.env.example` zijn gezet.
 
 ## Live gaan op lazylouis.nl
 
