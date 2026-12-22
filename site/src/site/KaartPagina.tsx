@@ -20,7 +20,8 @@ export async function KaartPagina({ soort, kop }: { soort: KaartSoort; kop: stri
         <nav className="snel" aria-label="Naar een rubriek"><ul>{k.secties.map((s) => <li key={s.titel}><a href={`#${sectieId(s.titel)}`}>{s.titel}</a></li>)}</ul></nav>
         <article className="blad blad--heel">
           <Hoeken />
-          {k.foto ? <div className="blad__foto"><Foto foto={k.foto} sizes="(max-width: 760px) 100vw, 900px" /></div> : null}
+          {k.foto ? <div className="blad__foto"><Foto foto={k.foto} sizes="(max-width: 760px) 90vw, 920px" eerst /></div> : null}
+          <h2 className="weg">{SOORTEN.find((s) => s.soort === soort)!.titel}kaart</h2>
           <KaartSecties secties={k.secties} />
           {k.notities.length ? <div className="blad__notities">{k.notities.map((n) => <p key={n}>{n}</p>)}</div> : null}
         </article>

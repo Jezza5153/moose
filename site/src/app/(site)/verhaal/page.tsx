@@ -1,5 +1,5 @@
 import { haalStartpagina, haalVerhaal } from '../../../lib/inhoud'
-import { Alineas, Foto, Hoeken, Kop } from '../../../site/klein'
+import { Alineas, Foto, Fotostrook, Hoeken, Kop } from '../../../site/klein'
 import { Paginakop } from '../../../site/Paginakop'
 import { VragenBlok } from '../../../site/VragenBlok'
 import { meta } from '../../../site/seo'
@@ -31,7 +31,7 @@ export default async function Verhaal() {
         <div className="weetjes">
           {v.weetjes.map((w) => <article key={w.titel}>{w.foto ? <figure className="lijst"><Foto foto={w.foto} sizes="(max-width: 760px) 100vw, 360px" /></figure> : null}<h3>{w.titel}</h3><p>{w.tekst}</p></article>)}
         </div>
-        {fotos.length ? <div className="strook" role="group" aria-label="Foto’s van de zaak">{fotos.map((f) => <Foto key={f.url} foto={f} sizes="(max-width: 760px) 70vw, 300px" />)}</div> : null}
+        <Fotostrook fotos={fotos} />
       </section>
       <VragenBlok op="verhaal" />
     </>

@@ -106,7 +106,7 @@ export const Paginas: CollectionConfig = {
         { name: 'intro', type: 'textarea', label: 'Inleiding (mag leeg)', admin: { rows: 3 } },
         { name: 'blokken', type: 'blocks', label: 'Blokken', labels: { singular: 'Blok', plural: 'Blokken' }, blocks: blokken },
       ] },
-      seoTab('deze pagina'),
+      seoTab('deze pagina', false),
     ] },
     { ...slugVeld('titel'), validate: (v: unknown) => !VASTE_PADEN.includes(String(v)) || 'Dit webadres is al in gebruik. Kies een andere naam.' } as CollectionConfig['fields'][number],
     { name: 'inMenu', type: 'checkbox', label: 'Link onderaan de site', admin: { position: 'sidebar' } },

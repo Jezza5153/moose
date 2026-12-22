@@ -6,14 +6,14 @@ import { NuOpen, Vandaag } from './Uren'
 
 const kort = (d: string) => schrijfDatum(d, { weekday: 'short', day: 'numeric', month: 'long' })
 
-export function OpeningstijdenBord({ uren }: { uren: Openingstijden }) {
+export function OpeningstijdenBord({ uren, kop: H = 'h3' }: { uren: Openingstijden; kop?: 'h2' | 'h3' }) {
   const vandaag = nuInAmsterdam().datum
   const afwijkend = komendeUitzonderingen(uren, vandaag, 30)
   const zondagen = uren.zondagenBeperkt ? openZondagen(uren, vandaag, 3) : []
   return (
     <div className="bord" id="openingstijden">
       <i className="schroef" /><i className="schroef" /><i className="schroef" /><i className="schroef" />
-      <h3>Openingstijden</h3>
+      <H>Openingstijden</H>
       <NuOpen uren={uren} rust={hoofdletter(weekInEenZin(uren))} className="bord__nu" />
       <table>
         <caption className="weg">Openingstijden per dag</caption>
@@ -28,7 +28,7 @@ export function OpeningstijdenBord({ uren }: { uren: Openingstijden }) {
       </table>
       {afwijkend.length ? (
         <div className="bord__extra">
-          <h4>Let op, andere tijden</h4>
+          <p className="bord__letop">Let op, andere tijden</p>
           <ul>{afwijkend.map((d) => <li key={d.datum}><span>{hoofdletter(kort(d.datum))}</span><span>{d.uren.toLowerCase()}</span></li>)}</ul>
         </div>
       ) : null}

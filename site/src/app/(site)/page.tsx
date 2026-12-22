@@ -4,7 +4,7 @@ import type { Gerecht, KaartSectie } from '../../lib/types'
 import { weekInEenZin } from '../../lib/uren'
 import { AgendaLijst } from '../../site/AgendaLijst'
 import { KaartSecties } from '../../site/KaartBlad'
-import { Alineas, Foto, Hoeken, Kop, Sierlijn, hoofdletter, telLink } from '../../site/klein'
+import { Alineas, Foto, Fotostrook, Hoeken, Kop, Sierlijn, hoofdletter, telLink } from '../../site/klein'
 import { NaamInGoud } from '../../site/NaamInGoud'
 import { NieuwsbriefFormulier } from '../../site/NieuwsbriefFormulier'
 import { OpeningstijdenBord } from '../../site/Openingstijden'
@@ -75,7 +75,7 @@ export default async function Startpagina() {
           </div>
           <figure className="lijst"><Foto foto={p.verhaalFoto} sizes="(max-width: 900px) 100vw, 520px" /></figure>
         </div>
-        {p.fotos.length ? <div className="strook" role="group" aria-label="Foto’s van de zaak">{p.fotos.map((f) => <Foto key={f.url} foto={f} sizes="(max-width: 760px) 70vw, 300px" />)}</div> : null}
+        <Fotostrook fotos={p.fotos} />
       </section>
 
       <section className="vlak vlak--chesterfield" id="reserveren" aria-labelledby="res-t">

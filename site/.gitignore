@@ -5,3 +5,4 @@ node_modules/
 media/
 next-env.d.ts
 tsconfig.tsbuildinfo
+AGENTS.md

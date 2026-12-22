@@ -30,3 +30,6 @@
 .ll-prijs[data-anders] input{border-color:var(--ll-goud);background:#fff6dc;font-weight:600}.ll-prijs[data-fout] input{border-color:#c0263c;background:#fdecee}
 .ll-prijzen__balk{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;padding:14px 0;border-top:1px solid var(--theme-elevation-200);background:var(--theme-bg)}
 .ll-prijzen__balk span:first-child{flex:1 1 200px}.ll-prijzen__balk .btn{margin:0}
+.btn--style-primary.btn--disabled,.btn--style-primary[disabled]{--bg-color:var(--theme-elevation-150);--color:var(--theme-elevation-600);background:var(--theme-elevation-150);color:var(--theme-elevation-600)}
+.nav__wrap{display:flex;flex-direction:column}.nav__wrap>*{order:2}.nav__wrap>.ll-naar-site{order:0}.nav__wrap>[id="nav-group-De kaart"]{order:1}.nav__wrap>.nav__controls{order:3}
+.dashboard__label{font-size:17px}

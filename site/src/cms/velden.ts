@@ -1,12 +1,12 @@
 import type { ArrayField, Condition, Field, Tab, TextFieldSingleValidation } from 'payload'
 
-export const seoTab = (pagina: string): Tab => ({
+export const seoTab = (pagina: string, verplicht = true): Tab => ({
   label: 'Google',
   name: 'seo',
   description: `Zo staat ${pagina} in Google. Jeremy houdt dit bij, maar je mag het gerust aanpassen.`,
   fields: [
-    { name: 'titel', type: 'text', label: 'Titel in Google', required: true, maxLength: 70, admin: { description: 'Houd het onder de 60 tekens, anders kapt Google hem af.' } },
-    { name: 'omschrijving', type: 'textarea', label: 'Omschrijving in Google', required: true, maxLength: 170, admin: { description: 'Een of twee zinnen, onder de 155 tekens.' } },
+    { name: 'titel', type: 'text', label: 'Titel in Google', required: verplicht, maxLength: 70, admin: { description: `Houd het onder de 60 tekens, anders kapt Google hem af.${verplicht ? '' : ' Leeg laten mag, dan gebruiken we de titel van de pagina.'}` } },
+    { name: 'omschrijving', type: 'textarea', label: 'Omschrijving in Google', required: verplicht, maxLength: 170, admin: { description: 'Een of twee zinnen, onder de 155 tekens.' } },
   ],
 })
 

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Paginakop } from '../../site/Paginakop'
 
+export const metadata = { title: 'Pagina niet gevonden | Lazy Louis' }
+
 export default function NietGevonden() {
   return (
     <>

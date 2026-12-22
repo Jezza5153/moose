@@ -13,6 +13,9 @@ export function Foto({ foto, sizes, className, eerst = false, alt }: { foto: Fot
   )
 }
 
+/** Scrolls sideways on a phone, so it must also be reachable with the keyboard. */
+export const Fotostrook = ({ fotos }: { fotos: FotoType[] }) => (fotos.length ? <section className="strook" tabIndex={0} aria-label="Foto’s van de zaak">{fotos.map((f) => <Foto key={f.url} foto={f} sizes="(max-width: 760px) 70vw, 300px" />)}</section> : null)
+
 /** Empty line = new paragraph, as the CMS promises. */
 export const Alineas = ({ tekst }: { tekst: string }) => tekst.split(/\n\s*\n/).filter((a) => a.trim()).map((a, i) => <p key={i}>{a.trim()}</p>)
 

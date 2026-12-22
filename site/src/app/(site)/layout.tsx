@@ -10,10 +10,10 @@ import { isLive, websiteGegevens, zaakGegevens } from '../../site/seo'
 import { Voorbeeldbalk } from '../../site/Voorbeeldbalk'
 import './site.css'
 
-// Served from our own domain: no visitor data goes to Google Fonts.
+// Served from our own domain: no visitor data goes to Google Fonts. Only the heading font loads ahead of the photo.
 const titel = Playfair_Display_SC({ subsets: ['latin'], weight: ['400', '700'], style: ['normal'], variable: '--f-titel', display: 'swap' })
-const lees = EB_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--f-lees', display: 'swap' })
-const zwier = Pinyon_Script({ subsets: ['latin'], weight: '400', variable: '--f-zwier', display: 'swap' })
+const lees = EB_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--f-lees', display: 'swap', preload: false })
+const zwier = Pinyon_Script({ subsets: ['latin'], weight: '400', variable: '--f-zwier', display: 'swap', preload: false })
 
 export const revalidate = 3600
 

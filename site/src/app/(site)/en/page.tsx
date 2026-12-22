@@ -38,7 +38,7 @@ export default async function English() {
       </Paginakop>
       <section className="vlak vlak--fluweel kaartvak">
         <article className="blad"><Hoeken />
-          <h2 className="kop__titel engels__kop">What to order</h2>
+          <h2 className="engels__kop">What to order</h2>
           <ul className="engels">{dishes.map((d) => <li key={d.naam} className="gerecht"><div className="gerecht__regel"><h3 lang="nl">{d.naam}</h3><span className="stippels" aria-hidden="true" /><span className="prijs">€ {euro(d.prijs)}</span></div><p className="gerecht__tekst">{d.uitleg}</p></li>)}</ul>
           <p className="blad__onder">This is a small selection. The full menu is in Dutch: <a href="/lunch">lunch</a>, <a href="/diner">dinner</a> and <a href="/dranken">drinks</a>. Our staff will gladly help you choose. Please tell us about any allergies.</p>
         </article>

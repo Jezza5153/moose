@@ -38,7 +38,7 @@ export const vragen: Vraag[] = [
   v(['reserveren'], 'Met hoeveel personen kan ik komen, en is er een aparte ruimte?'),
   v(['reserveren'], 'Hoe lang houdt u mijn tafel vast als ik later ben?'),
 
-  v(['contact'], 'Waar kan ik parkeren?', 'De binnenstad is autoluw. Parkeer in een van de garages in of net buiten het centrum. Welke dat zijn en wat ze kosten, vindt u op tijdvooramersfoort.nl.'),
+  v(['contact'], 'Waar kan ik parkeren?', 'De binnenstad is autoluw. Parkeer in een van de garages in of net buiten het centrum. Welke dat zijn en wat ze kosten, vindt u op https://www.tijdvooramersfoort.nl/nl/winkelen/praktische-info'),
   v(['contact'], 'Hoe kom ik er met het openbaar vervoer?', 'Tientallen bussen stoppen bij de haltes Centrum en Stadhuis. Vanaf station Amersfoort Centraal kunt u ook naar de binnenstad lopen of een OV-fiets huren.'),
   v(['contact'], 'Is mijn hond welkom, binnen en op het terras?'),
   v(['contact'], 'Kan ik met een rolstoel naar binnen, en is er een aangepast toilet?'),

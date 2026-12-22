@@ -73,7 +73,7 @@ export const Vragen: GlobalConfig = {
   fields: [
     { name: 'lijst', type: 'array', label: 'Vragen', labels: { singular: 'Vraag', plural: 'Vragen' }, admin: { initCollapsed: true, components: { RowLabel: '/cms/componenten/RijLabels#VraagLabel' } }, fields: [
       { name: 'vraag', type: 'text', label: 'Vraag', required: true },
-      { name: 'antwoord', type: 'textarea', label: 'Antwoord', admin: { rows: 3 } },
+      { name: 'antwoord', type: 'textarea', label: 'Antwoord', admin: { rows: 3, description: 'Plak je een webadres, dan maken wij er een link van.' } },
       { name: 'op', type: 'select', hasMany: true, required: true, label: 'Op welke pagina', options: [
         { label: 'Startpagina', value: 'start' }, { label: 'Lunch', value: 'lunch' }, { label: 'Diner', value: 'diner' }, { label: 'Dranken', value: 'dranken' },
         { label: 'Ons verhaal', value: 'verhaal' }, { label: 'Reserveren', value: 'reserveren' }, { label: 'Contact', value: 'contact' },

@@ -15,7 +15,8 @@ const config: NextConfig = {
     ...['p', 'page_id'].flatMap((key) => Object.entries(KORT).map(([value, naar]) => ({ source: '/', has: [{ type: 'query' as const, key, value }], destination: `${naar}?`, permanent: true }))),
     ...Object.entries(OMLEIDINGEN).flatMap(([destination, oud]) => oud.map((source) => ({ source, destination, permanent: true }))),
   ],
-  rewrites: async () => ({ beforeFiles: WEG.flatMap((w) => [w, ...(w.includes('.') ? [] : [`${w}/:rest*`])]).map((source) => ({ source, destination: '/weg' })), afterFiles: [], fallback: [] }),
+  // Until a database is connected there is nothing to log in to; say so instead of showing an error.
+  rewrites: async () => ({ beforeFiles: [...(process.env.DATABASE_URL ? [] : ['/admin', '/admin/:rest*', '/api/:rest*'].map((source) => ({ source, destination: '/geen-cms' }))), ...WEG.flatMap((w) => [w, ...(w.includes('.') ? [] : [`${w}/:rest*`])]).map((source) => ({ source, destination: '/weg' }))], afterFiles: [], fallback: [] }),
   headers: async () => [
     { source: '/:pad*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -28,4 +29,11 @@ const config: NextConfig = {
   ],
 }
 
-export default withPayload(config, { devBundleServerPackages: false })
+const metCms = withPayload(config, { devBundleServerPackages: false })
+/**
+ * Payload sends `Critical-CH` with every page. Browsers answer that by asking for the page a second
+ * time, which costs a first-time guest on a phone more than half a second. Only the admin needs it.
+ */
+const alleKoppen = metCms.headers!
+metCms.headers = async () => (await alleKoppen()).map((regel) => (regel.headers.some((h) => h.key === 'Critical-CH') ? { ...regel, source: '/admin/:path*' } : regel))
+export default metCms

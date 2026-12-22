@@ -78,9 +78,9 @@ export function VoetVanDeSite({ i, uren, paginas }: { i: Instellingen; uren: Ope
 
 /** On a phone the three things people come for stay under the thumb. */
 export const Duimbalk = ({ i }: { i: Instellingen }) => (
-  <div className="duimbalk" role="group" aria-label="Snel naar">
+  <nav className="duimbalk" aria-label="Snel naar">
     <a href={telLink(i.telefoon)}>Bel</a>
     <Link href="/lunch">Kaart</Link>
     <ReserveerKnop id={i.boekeerlijkId} className="duimbalk__goud">Reserveer</ReserveerKnop>
-  </div>
+  </nav>
 )

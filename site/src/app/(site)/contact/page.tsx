@@ -30,9 +30,8 @@ export default async function Contact() {
             <div className="knoppen"><a className="knop knop--bordeaux" href={i.kaartUrl} target="_blank" rel="noopener">Plan uw route</a><ReserveerKnop id={i.boekeerlijkId} className="knop knop--lijn-donker" /></div>
             <figure className="lijst"><Foto foto={foto('de-bar')} sizes="(max-width: 900px) 100vw, 560px" /></figure>
           </div>
-          <OpeningstijdenBord uren={uren} />
+          <OpeningstijdenBord uren={uren} kop="h2" />
         </div>
-        <p className="buiten">Garages en tarieven staan bij <a href="https://www.tijdvooramersfoort.nl/nl/winkelen/praktische-info" target="_blank" rel="noopener">Tijd voor Amersfoort</a>.</p>
       </section>
       <VragenBlok op="contact" />
     </>

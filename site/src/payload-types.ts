@@ -330,15 +330,15 @@ export interface Pagina {
           }
       )[]
     | null;
-  seo: {
+  seo?: {
     /**
-     * Houd het onder de 60 tekens, anders kapt Google hem af.
+     * Houd het onder de 60 tekens, anders kapt Google hem af. Leeg laten mag, dan gebruiken we de titel van de pagina.
      */
-    titel: string;
+    titel?: string | null;
     /**
      * Een of twee zinnen, onder de 155 tekens.
      */
-    omschrijving: string;
+    omschrijving?: string | null;
   };
   /**
    * Wordt vanzelf gemaakt. Verander dit liever niet meer als de pagina al online staat.
@@ -1123,6 +1123,9 @@ export interface Vragen {
   lijst?:
     | {
         vraag: string;
+        /**
+         * Plak je een webadres, dan maken wij er een link van.
+         */
         antwoord?: string | null;
         op: ('start' | 'lunch' | 'diner' | 'dranken' | 'verhaal' | 'reserveren' | 'contact')[];
         id?: string | null;
